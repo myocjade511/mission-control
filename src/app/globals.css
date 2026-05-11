@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+:root {
+  --bg-base: #FFFFFF;
+  --bg-light: #F5F5F5;
+  --bg-card: #FFFFFF;
+  --primary: #6B21A8;
+  --accent: #A855F7;
+  --highlight: #E9D5FF;
+  --text-primary: #1A1A2E;
+  --text-secondary: #64748B;
+  --border-light: #E2E8F0;
+  --border-medium: #CBD5E1;
+  --success: #22C55E;
+  --warning: #F59E0B;
+  --danger: #EF4444;
+}
+
+@theme inline {
+  --color-background: var(--bg-base);
+  --color-foreground: var(--text-primary);
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg-light);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  margin: 0;
+  padding: 0;
+}
+
+/* Pixel font for retro elements */
+@font-face {
+  font-family: 'PixelFont';
+  src: local('Press Start 2P');
+}
+
+.pixel-text {
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  letter-spacing: 0.5px;
+}
+
+/* Pixel grid background for section headers */
+.pixel-grid-bg {
+  background-image:
+    linear-gradient(rgba(107, 33, 168, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(107, 33, 168, 0.03) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Pixel progress bar */
+.pixel-progress {
+  position: relative;
+  height: 8px;
+  border: 1px solid var(--border-medium);
+  image-rendering: pixelated;
+}
+
+.pixel-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  transition: width 0.3s ease;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
+}
+
+/* Pixel border effect */
+.pixel-border {
+  border: 2px solid var(--border-light);
+  box-shadow:
+    2px 2px 0 var(--border-light),
+    -1px -1px 0 var(--bg-card);
+}
+
+/* Scan line overlay */
+.scan-lines {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.02) 2px,
+    rgba(0,0,0,0.02) 4px
+  );
+  pointer-events: none;
+}
